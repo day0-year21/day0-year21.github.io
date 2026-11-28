@@ -24,6 +24,7 @@
     .filter-btn.active { background: #14532d; color: #fff; border-color: #14532d; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.25rem; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(15,23,42,0.05); }
+    .card.hidden { display: none; }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
     .age-badge { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; }
     .stage-newborn { background: #dbeafe; color: #1e40af; }
@@ -33,7 +34,6 @@
     .card h2 { font-size: 1.1rem; margin-bottom: 0.45rem; }
     .card p { font-size: 0.92rem; color: #475569; margin-bottom: 0.85rem; }
     .gift-note { background: #fef3c7; color: #78350f; font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.65rem; border-radius: 8px; margin-bottom: 1rem; }
-    .btn-launch { display: block; text-align: center; text-decoration: none; background: #14532d; color: #fff; font-weight: 600; font-size: 0.88rem; padding: 0.6rem; border-radius: 8px; }
     .btn-soon { display: block; text-align: center; background: #f1f5f9; color: #64748b; font-weight: 600; font-size: 0.88rem; padding: 0.6rem; border-radius: 8px; border: 1px dashed #cbd5e1; }
     .seo-box { margin-top: 3rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.5rem; }
     .embed-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
@@ -77,31 +77,11 @@
       <button class="filter-btn" data-filter="teen" type="button">Teens &amp; Young Adults (13–21 Yrs)</button>
     </div>
 
-    <section class="grid" id="toolGrid"></section>
-
-    <section class="seo-box no-print">
-      <h3>Share or Embed This Free Family Resource Hub</h3>
-      <p>Parenting bloggers, PTA groups, homeschool co-ops, and school counselors are welcome to link to or embed this toolkit:</p>
-      <div class="embed-row">
-        <input id="embedCode" class="embed-input" readonly value="" />
-        <button id="copyBtn" class="btn-copy" type="button">Copy Link Snippet</button>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>Day 0 to Year 21</strong> • Privacy-First Family &amp; Youth Tools • Contact: day0-year21@proton.me</p>
-  </footer>
-
-  <script>
-    document.getElementById("embedCode").value = '<a href="' + window.location.origin + '/" target="_blank" rel="noopener">Day 0 to Year 21 – Free Parent & Teen Calculators</a>';
-
-    const tools = Array.of(
-      { id: 8, stage: "newborn", age: "0-24 Months", title: "Newborn Wake-Window & Nap Schedule Calculator", desc: "Enter baby age in weeks or months for an instant daily nap, feed, and bedtime schedule.", gift: "🎁 Holiday Gift Idea: New-Parent Survival & Sleep Bundle", slug: "newborn-wake-window-calculator", live: false },
-      { id: 9, stage: "newborn", age: "4-18 Months", title: "Baby First-Foods & Allergen Introduction Tracker", desc: "Interactive 100-first-foods checklist with age-safe texture guidance and allergen tracking.", gift: "🎁 Holiday Gift Idea: Printable Fridge First-Foods Log", slug: "baby-first-foods-tracker", live: false },
-      { id: 10, stage: "newborn", age: "2-5 Years", title: "Tantrum-to-Calm Visual Routine & Toddler Chore Builder", desc: "Build a custom visual picture-card morning or bedtime chart designed for pre-readers.", gift: "🎁 Holiday Gift Idea: Illustrated Routine & Star Chart Pack", slug: "toddler-visual-routine-builder", live: false },
-      { id: 11, stage: "kids", age: "6-13 Years", title: "Kids Allowance, Chore & Savings Goal Visualizer", desc: "Kids enter a goal item and weekly chores to see exact countdown weeks to earn it.", gift: "🎁 Holiday Gift Idea: Stocking-Stuffer Money & Chore Kit", slug: "kids-savings-goal-visualizer", live: false },
-      { id: 12, stage: "kids", age: "6-12 Years", title: "Reading Streak & Book-Level Adventure Generator", desc: "Pick favorite topics to generate a custom 10-book reading quest and printable tracker.", gift: "🎁 Holiday Gift Idea: 30-Day Reading Map & Bookmarks", slug: "reading-streak-adventure", live: false },
-      { id: 13, stage: "kids", age: "Grades 1-6", title: "Spelling & Math Flash-Duel Quiz Maker", desc: "Paste this week's spelling words or math facts to create an instant browser practice game.", gift: "🎁 Holiday Gift Idea: Winter-Break Brain-Boost Pack", slug: "spelling-math-flash-duel", live: false },
-      { id: 14, stage: "kids", age: "7-14 Years", title: "Screen-Time Trade-In & Family Tech Contract Builder", desc: "Balance homework, outdoor play, and gaming hours to generate a signed family tech agreement.", gift: "🎁 Top Christmas Gift Add-On: New Phone / Console Contract", slug: "family-tech-agreement", live: false },
-      { id: 15, stage: "teen", age: "14-18 Years", title: "Teen First-Job Resume & Interview Simulator", desc: "Turn school clubs, sports, babysitting, or lawn care into a clean 1-page first-job resume.", gift: "🎁 Holiday Gift Idea: Teen Career Launchpad Kit", slug: "teen-first-job-resume", live: false },
+    <section class="grid" id="toolGrid">
+      <article class="card" data-stage="newborn"><div><div class="card-top"><span class="age-badge stage-newborn">0–24 Months</span><span class="status-tag">Launching Next</span></div><h2>Newborn Wake-Window &amp; Nap Schedule Calculator</h2><p>Enter baby age in weeks or months for an instant daily nap, feed, and bedtime schedule.</p><div class="gift-note">🎁 Holiday Gift Idea: New-Parent Survival &amp; Sleep Bundle</div></div><div><span class="btn-soon">In Production (#8)</span></div></article>
+      <article class="card" data-stage="newborn"><div><div class="card-top"><span class="age-badge stage-newborn">4–18 Months</span><span class="status-tag">Launching Next</span></div><h2>Baby First-Foods &amp; Allergen Introduction Tracker</h2><p>Interactive 100-first-foods checklist with age-safe texture guidance and allergen tracking.</p><div class="gift-note">🎁 Holiday Gift Idea: Printable Fridge First-Foods Log</div></div><div><span class="btn-soon">In Production (#9)</span></div></article>
+      <article class="card" data-stage="newborn"><div><div class="card-top"><span class="age-badge stage-newborn">2–5 Years</span><span class="status-tag">Launching Next</span></div><h2>Tantrum-to-Calm Visual Routine &amp; Toddler Chore Builder</h2><p>Build a custom visual picture-card morning or bedtime chart designed for pre-readers.</p><div class="gift-note">🎁 Holiday Gift Idea: Illustrated Routine &amp; Star Chart Pack</div></div><div><span class="btn-soon">In Production (#10)</span></div></article>
+      <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">6–13 Years</span><span class="status-tag">Launching Next</span></div><h2>Kids Allowance, Chore &amp; Savings Goal Visualizer</h2><p>Kids enter a goal item and weekly chores to see exact countdown weeks to earn it.</p><div class="gift-note">🎁 Holiday Gift Idea: Stocking-Stuffer Money &amp; Chore Kit</div></div><div><span class="btn-soon">In Production (#11)</span></div></article>
+      <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">6–12 Years</span><span class="status-tag">Launching Next</span></div><h2>Reading Streak &amp; Book-Level Adventure Generator</h2><p>Pick favorite topics to generate a custom 10-book reading quest and printable tracker.</p><div class="gift-note">🎁 Holiday Gift Idea: 30-Day Reading Map &amp; Bookmarks</div></div><div><span class="btn-soon">In Production (#12)</span></div></article>
+      <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">Grades 1–6</span><span class="status-tag">Launching Next</span></div><h2>Spelling &amp; Math Flash-Duel Quiz Maker</h2><p>Paste this week's spelling words or math facts to create an instant browser practice game.</p><div class="gift-note">🎁 Holiday Gift Idea: Winter-Break Brain-Boost Pack</div></div><div><span class="btn-soon">In Production (#13)</span></div></article>
+      <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">7–14 Years</span><span class="status-tag">Launching Next</span></div><h2>Screen-Time Trade-In &amp; Family Tech Contract Builder</h2><p>Balance homework, outdoor play, and gaming hours to generate a signed family tech agreement.</p><div class="gift-note">🎁 Top Christmas Gift Add-On: New Phone / Console Contract</div></div><div><span class="btn-soon">In Production (#14)</span></div></article>
