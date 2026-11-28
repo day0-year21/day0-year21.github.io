@@ -85,3 +85,57 @@
       <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">6–12 Years</span><span class="status-tag">Launching Next</span></div><h2>5. Reading Streak &amp; Book-Level Adventure Generator</h2><p>Pick favorite topics to generate a custom 10-book reading quest and printable tracker.</p><div class="gift-note">🎁 Holiday Gift Idea: 30-Day Reading Map &amp; Bookmarks</div></div><div><span class="btn-soon">In Production (#12)</span></div></article>
       <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">Grades 1–6</span><span class="status-tag">Launching Next</span></div><h2>6. Spelling &amp; Math Flash-Duel Quiz Maker</h2><p>Paste weekly spelling words or math facts to create an instant browser practice game.</p><div class="gift-note">🎁 Holiday Gift Idea: Winter-Break Brain-Boost Pack</div></div><div><span class="btn-soon">In Production (#13)</span></div></article>
       <article class="card" data-stage="kids"><div><div class="card-top"><span class="age-badge stage-kids">7–14 Years</span><span class="status-tag">Launching Next</span></div><h2>7. Screen-Time Trade-In &amp; Family Tech Contract Builder</h2><p>Balance homework, outdoor play, and gaming hours to generate a signed family tech agreement.</p><div class="gift-note">🎁 Top Christmas Gift Add-On: New Phone / Console Contract</div></div><div><span class="btn-soon">In Production (#14)</span></div></article>
+    </section>
+  </main>
+  <script>
+    var btns = document.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < btns.length; i++) {
+      btns.item(i).onclick = function() {
+        for (var k = 0; k < btns.length; k++) btns.item(k).classList.remove("active");
+        this.classList.add("active");
+        var s = this.getAttribute("data-filter");
+        for (var j = 0; j < cards.length; j++) {
+          var c = cards.item(j);
+          c.style.display = (s === "all" || c.getAttribute("data-stage") === s) ? "flex" : "none";
+        }
+      };
+    }
+    var ctx = null, on = false, tmr = null, step = 0;
+    var songs = {
+      jingle: "330,330,330,330,330,330,330,392,262,294,330,349,349,349,349,349,330,330,330,330,294,294,330,294,392",
+      silent: "392,440,392,330,392,440,392,330,587,587,494,523,523,392",
+      deck: "392,349,330,294,262,294,330,262,294,330,349,294,330,294,262,247,262",
+      joy: "523,494,440,392,349,330,294,262,392,440,440,494,494,523",
+      tree: "262,349,349,349,392,440,440,440,440,392,440,466,330,392,349",
+      wish: "262,349,349,392,349,330,294,294,294,392,392,440,392,349,330,262"
+    };
+    function tick() {
+      if (!on) return;
+      var k = document.getElementById("songSelect").value;
+      var arr = songs.jingle.split(",");
+      if (k === "silent") arr = songs.silent.split(",");
+      if (k === "deck") arr = songs.deck.split(",");
+      if (k === "joy") arr = songs.joy.split(",");
+      if (k === "tree") arr = songs.tree.split(",");
+      if (k === "wish") arr = songs.wish.split(",");
+      var f = Number(arr.slice(step % arr.length, (step % arr.length) + 1).join(""));
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.32);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.32);
+      step++; tmr = setTimeout(tick, 360);
+    }
+    document.getElementById("musicToggle").onclick = function() {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      on = !on;
+      if (on) { step = 0; this.textContent = "❚❚ Holiday Music: ON"; this.classList.add("playing"); tick(); }
+      else { clearTimeout(tmr); this.textContent = "▶ Holiday Music: OFF"; this.classList.remove("playing"); }
+    };
+    document.getElementById("songSelect").onchange = function() { if (on) { clearTimeout(tmr); step = 0; tick(); } };
+  </script>
+</body>
+</html>
