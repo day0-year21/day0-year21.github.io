@@ -94,22 +94,21 @@
 
     </section>
   </main>
-  <script>
-    var btns = document.querySelectorAll(".filter-btn");
-    var cards = document.querySelectorAll(".card");
+  <script>     var btns = document.querySelectorAll(".filter-btn");
+    var cards = document.querySelectorAll("#toolGrid .card");
     for (var i = 0; i < btns.length; i++) {
-      btns.item(i).onclick = function() {
-        for (var k = 0; k < btns.length; k++) btns.item(k).classList.remove("active");
+      btns[i].onclick = function() {
+        for (var k = 0; k < btns.length; k++) { btns[k].classList.remove("active"); }
         this.classList.add("active");
         var s = this.getAttribute("data-filter");
         for (var j = 0; j < cards.length; j++) {
-          var c = cards.item(j);
-          c.style.display = (s === "all" || c.getAttribute("data-stage") === s) ? "flex" : "none";
+          var st = cards[j].getAttribute("data-stage");
+          if (s === "all" || st === s) { cards[j].classList.remove("hidden"); }
+          else { cards[j].classList.add("hidden"); }
         }
       };
     }
-    var ctx = null, on = false, tmr = null, step = 0;
-    var songs = {
+
       jingle: "330,330,330,330,330,330,330,392,262,294,330,349,349,349,349,349,330,330,330,330,294,294,330,294,392",
       silent: "392,440,392,330,392,440,392,330,587,587,494,523,523,392",
       deck: "392,349,330,294,262,294,330,262,294,330,349,294,330,294,262,247,262",
